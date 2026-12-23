@@ -58,6 +58,7 @@ const listProps = {
   isCompactViewport: false,
   onNavigate: () => {},
   searchQuery: "",
+  Original: () => null,
 };
 
 function render(
@@ -776,6 +777,7 @@ describe("card metadata", () => {
           id: "env_1",
           name: "Worktree",
           branchName: "bb/feature",
+          providerId: null,
           workspaceDisplayKind: "managed-worktree",
         },
       }),

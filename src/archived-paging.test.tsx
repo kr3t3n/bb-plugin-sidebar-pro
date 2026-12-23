@@ -65,6 +65,7 @@ describe("paged archive view", () => {
         isCompactViewport: false,
         onNavigate: () => {},
         searchQuery: "",
+        Original: () => null,
       },
       {
         sidebarThreads: {
@@ -75,7 +76,14 @@ describe("paged archive view", () => {
         rpc: {
           listLifecycle: () => ({ rows: [] }),
           linkOrigins: () => ({ localOrigin: "x", cloudOrigin: null }),
-          listArchived: ({ offset = 0 }: { offset?: number }) => {
+          listArchived: (input: unknown) => {
+            const offset =
+              typeof input === "object" &&
+              input !== null &&
+              "offset" in input &&
+              typeof input.offset === "number"
+                ? input.offset
+                : 0;
             const rows = pages[offset] ?? [];
             return {
               threads: rows,

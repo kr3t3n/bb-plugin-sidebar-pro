@@ -84,6 +84,7 @@ function render() {
       isCompactViewport: false,
       onNavigate: () => {},
       searchQuery: "",
+      Original: () => null,
     },
     {
       sidebarThreads: {
